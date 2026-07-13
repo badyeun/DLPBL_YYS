@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>사이기억 - 대화 맥락 추천 UI</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --phone: #191919;
+      --chat: #b9d3df;
+      --panel: #ffffff;
+      --line: #e9eaec;
+      --text: #191919;
+      --muted: #6d7278;
+      --yellow: #fee500;
+      --blue: #3f75d6;
+      --green: #31a36f;
+      --purple: #7457d4;
+      --orange: #d97627;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, #ffffff 0, transparent 30%),
+        linear-gradient(145deg, #eef1f5, #dfe3e8);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+        "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    }
+
+    .stage {
+      width: min(1120px, 100%);
+      display: grid;
+      grid-template-columns: minmax(300px, 430px) minmax(340px, 1fr);
+      align-items: center;
+      gap: 64px;
+    }
+
+    .intro { max-width: 550px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.9);
+      font-size: 13px;
+      font-weight: 750;
+      color: #555b62;
+      box-shadow: 0 8px 30px rgba(54, 65, 78, .08);
+    }
+
+    .intro h1 {
+      margin: 22px 0 16px;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.07;
+      letter-spacing: -0.055em;
+    }
+
+    .intro p {
+      margin: 0;
+      max-width: 520px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #50565d;
+      word-break: keep-all;
+    }
+
+    .principle {
+      margin-top: 30px;
+      display: grid;
+      gap: 11px;
+    }
+
+    .principle div {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 15px;
+      color: #3f454c;
+    }
+
+    .dot {
+      width: 27px;
+      height: 27px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      box-shadow: 0 7px 20px rgba(40, 52, 66, .10);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .phone-shell {
+      width: min(420px, 100%);
+      aspect-ratio: 420 / 860;
+      justify-self: center;
+      padding: 10px;
+      border-radius: 48px;
+      background: #101010;
+      box-shadow:
+        0 40px 80px rgba(33, 41, 51, .25),
+        0 4px 18px rgba(33, 41, 51, .18),
+        inset 0 0 0 1px #4b4b4b;
+    }
+
+    .phone {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 39px;
+      background: var(--chat);
+    }
+
+    .statusbar {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .status-icons { display: flex; gap: 6px; align-items: center; }
+    .signal { display:flex; align-items:flex-end; gap:2px; height:10px; }
+    .signal i { width:2px; background:#171717; display:block; border-radius:2px; }
+    .signal i:nth-child(1){height:4px}.signal i:nth-child(2){height:6px}.signal i:nth-child(3){height:8px}.signal i:nth-child(4){height:10px}
+    .battery { width:20px; height:10px; border:1.5px solid #171717; border-radius:3px; position:relative; }
+    .battery::after { content:""; position:absolute; right:-3px; top:2px; width:2px; height:4px; border-radius:0 2px 2px 0; background:#171717; }
+    .battery::before { content:""; position:absolute; inset:2px; right:5px; background:#171717; border-radius:1px; }
+
+    .chat-header {
+      height: 68px;
+      padding: 0 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(67,87,97,.08);
+    }
+
+    .header-left, .header-right { display:flex; align-items:center; gap:15px; }
+    .header-title { font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+    .back { font-size: 27px; line-height: 1; transform: translateY(-1px); }
+    .icon {
+      width: 23px; height: 23px; position:relative; opacity:.9;
+    }
+    .search::before { content:""; position:absolute; width:13px; height:13px; border:2px solid #111; border-radius:50%; left:1px; top:1px; }
+    .search::after { content:""; position:absolute; width:8px; height:2px; background:#111; transform:rotate(45deg); left:13px; top:15px; border-radius:2px; }
+    .menu::before, .menu::after, .menu span { content:""; position:absolute; left:1px; right:1px; height:2px; background:#111; border-radius:2px; }
+    .menu::before{top:4px}.menu span{top:10px}.menu::after{top:16px}
+
+    .chat-body {
+      position: absolute;
+      top: 106px;
+      bottom: 92px;
+      left: 0;
+      right: 0;
+      padding: 18px 16px 250px;
+      overflow: hidden;
+    }
+
+    .date-pill {
+      width: fit-content;
+      margin: 0 auto 20px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      color: #5c6b73;
+      background: rgba(255,255,255,.36);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .row { display:flex; gap:9px; margin-bottom:14px; align-items:flex-start; }
+    .row.mine { justify-content:flex-end; align-items:flex-end; }
+
+    .avatar {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg,#fff3d5,#f2c780);
+      border: 1px solid rgba(0,0,0,.05);
+      font-size: 21px;
+    }
+
+    .sender { margin: 0 0 6px 2px; font-size: 11px; font-weight: 700; color:#53646c; }
+    .bubble-line { display:flex; align-items:flex-end; gap:6px; }
+    .bubble {
+      max-width: 245px;
+      padding: 10px 12px;
+      border-radius: 5px 16px 16px 16px;
+      background: #fff;
+      font-size: 14px;
+      line-height: 1.45;
+      box-shadow: 0 1px 0 rgba(0,0,0,.04);
+    }
+    .mine .bubble { background: var(--yellow); border-radius:16px 5px 16px 16px; }
+    .time { font-size: 9px; color:#66767e; white-space:nowrap; }
+
+    .context-panel {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 82px;
+      height: 266px;
+      border-radius: 26px 26px 20px 20px;
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 -12px 40px rgba(52, 72, 82, .20);
+      border: 1px solid rgba(255,255,255,.78);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .panel-head {
+      height: 54px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-title { display:flex; align-items:center; gap:9px; font-size:14px; font-weight:850; }
+    .spark {
+      width: 27px; height:27px; border-radius:9px; background:#171717; color:#fff;
+      display:grid; place-items:center; font-size:15px;
+    }
+    .panel-sub { font-size: 10px; color: var(--muted); font-weight:650; }
+    .close { font-size:22px; color:#777; font-weight:300; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      padding: 12px 12px 10px;
+    }
+
+    .card {
+      min-width: 0;
+      height: 155px;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      border-radius: 17px;
+      background: #f6f7f8;
+      border: 1px solid #eceef0;
+    }
+
+    .card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .label { display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:850; }
+    .label i { width:7px; height:7px; border-radius:50%; display:block; }
+    .verified { font-size:9px; color:#7a8086; }
+    .card strong { display:block; font-size:13px; line-height:1.45; letter-spacing:-.02em; word-break:keep-all; }
+    .evidence {
+      margin-top:auto;
+      padding-top:9px;
+      border-top:1px solid #e1e4e6;
+      font-size:9px;
+      line-height:1.4;
+      color:#747b81;
+      word-break:keep-all;
+    }
+
+    .memory .label { color: var(--purple); }.memory .label i{background:var(--purple)}
+    .interest .label { color: var(--orange); }.interest .label i{background:var(--orange)}
+    .schedule .label { color: var(--green); }.schedule .label i{background:var(--green)}
+
+    .panel-footer {
+      height: 34px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:6px;
+      color:#747a80;
+      font-size:10px;
+      border-top:1px solid var(--line);
+    }
+    .shield { width:12px; height:14px; border:1.5px solid #83898e; border-radius:6px 6px 7px 7px; position:relative; }
+    .shield::after { content:""; position:absolute; width:4px; height:2px; border-left:1.5px solid #83898e; border-bottom:1.5px solid #83898e; transform:rotate(-45deg); left:3px; top:4px; }
+
+    .composer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 12px 22px;
+      background: #fff;
+      border-top: 1px solid #eef0f1;
+    }
+
+    .plus { width:28px; height:28px; border:1.5px solid #7d8388; border-radius:50%; position:relative; flex:0 0 28px; }
+    .plus::before,.plus::after{content:"";position:absolute;background:#697077;border-radius:2px;left:7px;right:7px;height:1.5px;top:12px}.plus::after{transform:rotate(90deg)}
+    .input {
+      flex: 1;
+      height: 43px;
+      display:flex;
+      align-items:center;
+      padding:0 13px;
+      border:1px solid #e3e5e7;
+      border-radius:22px;
+      background:#fafafa;
+      font-size:13px;
+    }
+    .cursor { width:1px; height:18px; background:#333; margin-left:2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    .send { height:40px; padding:0 15px; border:0; border-radius:14px; background:var(--yellow); font-weight:800; font-size:13px; }
+
+    .home-indicator {
+      position:absolute;
+      bottom:7px;
+      left:50%;
+      transform:translateX(-50%);
+      width:118px;
+      height:4px;
+      border-radius:999px;
+      background:#151515;
+      opacity:.8;
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 24px 16px 42px; }
+      .stage { grid-template-columns: 1fr; gap: 34px; }
+      .intro { text-align:center; margin:0 auto; }
+      .intro p { margin:0 auto; }
+      .principle { width:fit-content; margin:26px auto 0; text-align:left; }
+      .phone-shell { width:min(400px, 100%); }
+    }
+
+    @media (max-width: 420px) {
+      body { padding: 0; background:#111; }
+      .intro { display:none; }
+      .stage { display:block; width:100%; }
+      .phone-shell { width:100%; height:100vh; aspect-ratio:auto; padding:0; border-radius:0; }
+      .phone { border-radius:0; }
+      .cards { grid-template-columns: repeat(3, 145px); overflow:hidden; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="intro" aria-label="서비스 소개">
+      <span class="eyebrow">AI 대화 맥락 보조 서비스 · UI 콘셉트</span>
+      <h1>문장 대신,<br>기억할 단서를.</h1>
+      <p>
+        AI가 메시지를 대신 쓰지 않습니다. 이전 대화에서 확인된 상대의 일정,
+        관심사, 약속을 필요한 순간에 보여주고 최종 표현은 사용자에게 남깁니다.
+      </p>
+      <div class="principle">
+        <div><span class="dot">1</span> 실제 대화 기록에 근거한 정보</div>
+        <div><span class="dot">2</span> 현재 입력과 관련된 단서만 선택</div>
+        <div><span class="dot">3</span> 사용자의 말투와 주도권 유지</div>
+      </div>
+    </section>
+
+    <section class="phone-shell" aria-label="메신저 UI 예시">
+      <div class="phone">
+        <div class="statusbar">
+          <span>3:18</span>
+          <div class="status-icons">
+            <span class="signal"><i></i><i></i><i></i><i></i></span>
+            <span>5G</span>
+            <span class="battery"></span>
+          </div>
+        </div>
+
+        <header class="chat-header">
+          <div class="header-left">
+            <span class="back">‹</span>
+            <span class="header-title">민지</span>
+          </div>
+          <div class="header-right">
+            <span class="icon search"></span>
+            <span class="icon menu"><span></span></span>
+          </div>
+        </header>
+
+        <section class="chat-body">
+          <div class="date-pill">2026년 7월 10일 금요일</div>
+
+          <div class="row">
+            <div class="avatar">🐻</div>
+            <div>
+              <div class="sender">민지</div>
+              <div class="bubble-line">
+                <div class="bubble">요즘 빈티지 셔츠 보는 재미에 빠졌어 ㅋㅋ</div>
+                <span class="time">오후 2:41</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mine">
+            <span class="time">오후 2:43</span>
+            <div class="bubble">너 원래 생일도 여름이었지?</div>
+          </div>
+
+          <div class="row">
+            <div class="avatar">🐻</div>
+            <div>
+              <div class="sender">민지</div>
+              <div class="bubble-line">
+                <div class="bubble">응 7월 14일! 올해는 아직 별 계획 없어</div>
+                <span class="time">오후 2:44</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="context-panel" aria-label="대화 맥락 추천">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title"><span class="spark">✦</span> 대화 도움말</div>
+              <div class="panel-sub">완성 문장이 아닌, 대화를 위한 기억 단서예요</div>
+            </div>
+            <span class="close">×</span>
+          </div>
+
+          <div class="cards">
+            <article class="card memory">
+              <div class="card-top">
+                <span class="label"><i></i>기억</span>
+                <span class="verified">확인됨</span>
+              </div>
+              <strong>민지의 생일은<br>7월 14일이에요.</strong>
+              <div class="evidence">7월 10일 대화에서 직접 언급</div>
+            </article>
+
+            <article class="card interest">
+              <div class="card-top">
+                <span class="label"><i></i>관심사</span>
+                <span class="verified">최근</span>
+              </div>
+              <strong>최근 빈티지 셔츠와 여름 패션 이야기를 했어요.</strong>
+              <div class="evidence">최근 대화의 반복 주제</div>
+            </article>
+
+            <article class="card schedule">
+              <div class="card-top">
+                <span class="label"><i></i>일정</span>
+                <span class="verified">기록 기준</span>
+              </div>
+              <strong>생일 당일의 확정된 일정은 아직 없어요.</strong>
+              <div class="evidence">“아직 별 계획 없어”라고 언급</div>
+            </article>
+          </div>
+
+          <div class="panel-footer"><span class="shield"></span> 대화에서 확인된 내용과 추론을 구분해 표시합니다</div>
+        </aside>
+
+        <footer class="composer">
+          <span class="plus"></span>
+          <div class="input">생일에 그때 뭐해?<span class="cursor"></span></div>
+          <button class="send" type="button">전송</button>
+        </footer>
+        <div class="home-indicator"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

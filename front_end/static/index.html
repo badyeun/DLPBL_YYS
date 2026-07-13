@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UnderTone 로컬 채팅</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="info-panel">
+      <p class="eyebrow">UnderTone Local Prototype</p>
+      <h1>JSONL 디스크 저장 기반<br />1:1 채팅 + 추천 더미 API</h1>
+      <p>
+        메시지는 <code>data/YYYY/MM/DD/YYYY-MM-DD.jsonl</code>에 저장됩니다.
+        입력이 디바운스 시간만큼 멈추면 Python 백엔드의 추천 더미 함수가 호출됩니다.
+      </p>
+      <div class="controls-card">
+        <label>
+          디바운스(ms)
+          <input id="debounceMs" type="number" min="500" max="30000" step="500" value="5000" />
+        </label>
+        <label>
+          카테고리별 추천 k
+          <input id="recommendK" type="number" min="1" max="10" value="2" />
+        </label>
+        <label>
+          발신자
+          <select id="senderSelect">
+            <option value="user_a">나</option>
+            <option value="user_b">상대</option>
+          </select>
+        </label>
+      </div>
+      <div class="status-list">
+        <div><span class="dot"></span> 서버 재시작 후에도 디스크에서 대화 로드</div>
+        <div><span class="dot"></span> 스크롤 상단 도달 시 이전 일자 JSONL 페이지 로드</div>
+        <div><span class="dot"></span> 메시지 전송 시 Python 장기기억 더미 호출</div>
+      </div>
+    </section>
+
+    <section class="phone-shell" aria-label="채팅 앱">
+      <div class="phone">
+        <header class="chat-header">
+          <div>
+            <div class="chat-title">민지</div>
+            <div id="serverStatus" class="chat-subtitle">서버 확인 중...</div>
+          </div>
+          <button id="refreshBtn" class="ghost-button" type="button">새로고침</button>
+        </header>
+
+        <div id="recommendPanel" class="recommend-panel hidden">
+          <div class="panel-head">
+            <strong id="recommendTitle">추천 로딩 중...</strong>
+            <span id="recommendMeta"></span>
+          </div>
+          <div class="recommend-grid">
+            <section>
+              <h3>사실 기반</h3>
+              <div id="factList" class="recommend-list"></div>
+            </section>
+            <section>
+              <h3>인물/관계</h3>
+              <div id="personList" class="recommend-list"></div>
+            </section>
+            <section>
+              <h3>최근 맥락</h3>
+              <div id="contextList" class="recommend-list"></div>
+            </section>
+          </div>
+        </div>
+
+        <div id="chatScroller" class="chat-scroller">
+          <div id="olderLoader" class="older-loader hidden">이전 대화를 불러오는 중...</div>
+          <div id="messageList" class="message-list"></div>
+        </div>
+
+        <form id="messageForm" class="composer">
+          <label class="image-picker" title="이미지 첨부">
+            +
+            <input id="imageInput" type="file" accept="image/*" />
+          </label>
+          <div class="input-wrap">
+            <textarea id="draftInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+            <div id="imagePreview" class="image-preview hidden"></div>
+          </div>
+          <button type="submit">전송</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
