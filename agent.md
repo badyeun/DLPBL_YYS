@@ -71,7 +71,7 @@ def recommend_from_draft(self, payload: Dict[str, Any]) -> Dict[str, Any]:
 # 해야할일
 Agent간 상호로 주고받을 dictionary객체 형태 정의.
 각각 input-output예시 형태 및 예시 더미값이 채워져있는 더미 함수 구현
-- 팀원들은 각각 `create_answer.py`, `filesys_mageger.py`, `answer_verifier.py`를 이제 서로 독립적으로 각각 LangGraph 프로젝트를 구현해야한다.
+- 팀원들은 각각 `create_answer.py`, `filesys_manager.py`, `answer_verifier.py`를 이제 서로 독립적으로 각각 LangGraph 프로젝트를 구현해야한다.
 
 그들의 작업을 시작하기전에 아키텍쳐로서 기본 input-output rule및 전체시스템 아키텍쳐를 이해할수잇게 각각 "독립모듈식 업무"방식을 위해서 위처럼 작동한다.
 
@@ -79,4 +79,4 @@ Agent간 상호로 주고받을 dictionary객체 형태 정의.
 
 각각의 input-output형태는 따로 마크다운 보고서로 각 모듈에 대응되게 하나씩 보고서를 작성하고 각 필드에 대해서도 상세한 설명이 필요하다. 즉, 개발자가 해당 문서만보고 "내가 이런 입력이 들어오면, 어떻게든 이런형태의 질좋은 output을 반환하기만 하면 이시스템은 작동하구나?"를 이해하고 이에 해당 모듈만 독립적으로 작업할 수 있게 해야한다.
 
--> `create_answer.py`, `filesys_mageger.py`, `answer_verifier.py` 및 파이썬 백앤드를 추가구현해서 더미함수 및 모듈을 구현하고 보고서를 작성하라.
+-> `create_answer.py`, `filesys_manager.py`, `answer_verifier.py` 및 파이썬 백앤드를 추가구현해서 더미함수 및 모듈을 구현하고 보고서를 작성하라.

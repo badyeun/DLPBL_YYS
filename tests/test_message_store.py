@@ -100,7 +100,7 @@ class UnderToneTest(unittest.TestCase):
 
 class AgentModuleContractTest(unittest.TestCase):
     def test_dummy_agent_pipeline_exposes_module_contracts(self) -> None:
-        from filesys_mageger import get_context
+        from filesys_manager import get_context
         from create_answer import get_answer
         from answer_verifier import verify_answer
 

@@ -3,7 +3,7 @@
 The public HTTP API remains stable for the web server, but the internals now
 show the intended team split:
 
-1. filesys_mageger.get_context      -> memory/filesystem manager agent
+1. filesys_manager.get_context      -> memory/filesystem manager agent
 2. create_answer.get_answer         -> answer creation agent
 3. answer_verifier.verify_answer    -> answer verification agent
 
@@ -18,7 +18,7 @@ from typing import Any, Dict
 
 from answer_verifier import verify_answer
 from create_answer import get_answer
-from filesys_mageger import get_context
+from filesys_manager import get_context
 
 
 class UnderTone:
@@ -45,7 +45,7 @@ class UnderTone:
                 "day_file": metadata.get("day_file"),
             },
             "module_contract": {
-                "owner_module": "filesys_mageger.py",
+                "owner_module": "filesys_manager.py",
                 "future_function": "FileSysManager.invoke",
                 "note": "현재 /memory/update는 웹 호환을 위해 즉시 더미 ack만 반환합니다.",
             },
@@ -82,7 +82,7 @@ class UnderTone:
                 "context_based": _take_k(verified_answer["recommendations"].get("context_based", []), k),
             },
             "agent_trace": {
-                "filesys_mageger": {
+                "filesys_manager": {
                     "ok": context.get("ok"),
                     "agent_id": context.get("agent_id"),
                     "output_keys": list(context.keys()),

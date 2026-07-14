@@ -52,7 +52,7 @@ answers = AnswerCreator().invoke({
 
 ### 3.2 `context`
 
-`filesys_mageger.get_context(payload)`의 출력입니다.
+`filesys_manager.get_context(payload)`의 출력입니다.
 
 ```json
 {

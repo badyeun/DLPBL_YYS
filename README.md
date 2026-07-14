@@ -18,7 +18,7 @@ UnderTone은 1:1 채팅 중 사용자의 현재 입력을 바탕으로 **사실 
   - 인물/관계 기반
   - 최근 대화 맥락 기반
 - Python 내부 agent 더미 모듈 분리
-  - `filesys_mageger.py`
+  - `filesys_manager.py`
   - `create_answer.py`
   - `answer_verifier.py`
 
@@ -36,7 +36,7 @@ UnderTone은 1:1 채팅 중 사용자의 현재 입력을 바탕으로 **사실 
 ├── python_backend/
 │   ├── app.py                    # Python HTTP API 서버
 │   ├── undertone.py              # agent 파이프라인 조정자
-│   ├── filesys_mageger.py        # 기억관리 에이전트 더미
+│   ├── filesys_manager.py        # 기억관리 에이전트 더미
 │   ├── create_answer.py          # 답변 생성 에이전트 더미
 │   └── answer_verifier.py        # 답변 평가 에이전트 더미
 ├── data/
@@ -46,7 +46,7 @@ UnderTone은 1:1 채팅 중 사용자의 현재 입력을 바탕으로 **사실 
 ├── api.md                        # API 실행 및 curl 예시
 ├── report.md                     # 전체 구현 보고서
 ├── web_report.md                 # DOM/CSS 구조 보고서
-├── filesys_mageger_report.md     # 기억관리 모듈 계약 문서
+├── filesys_manager_report.md     # 기억관리 모듈 계약 문서
 ├── create_answer_report.md       # 답변 생성 모듈 계약 문서
 ├── answer_verifier_report.md     # 답변 평가 모듈 계약 문서
 ├── agent.md                      # 현재 구현 요구사항
@@ -120,7 +120,7 @@ data/{년도}/{월}/{일}/{YYYY-MM-DD}.jsonl
 추천 API는 내부적으로 아래 흐름을 탑니다.
 
 ```python
-context = get_context(payload)          # filesys_mageger.py
+context = get_context(payload)          # filesys_manager.py
 answers = get_answer(payload, context)  # create_answer.py
 verified = verify_answer(answers)       # answer_verifier.py
 ```
@@ -130,7 +130,7 @@ verified = verify_answer(answers)       # answer_verifier.py
 ```text
 웹 현재 입력
   ↓
-filesys_mageger.get_context()
+filesys_manager.get_context()
   - 현재 입력 정리
   - 최근 대화 맥락 더미
   - 검색 기억 더미
@@ -148,7 +148,7 @@ answer_verifier.verify_answer()
 
 각 팀원은 아래 문서를 보면 자기 모듈의 입력/출력 계약만 이해하고 독립 구현을 시작할 수 있습니다.
 
-- [`filesys_mageger_report.md`](./filesys_mageger_report.md)
+- [`filesys_manager_report.md`](./filesys_manager_report.md)
 - [`create_answer_report.md`](./create_answer_report.md)
 - [`answer_verifier_report.md`](./answer_verifier_report.md)
 
@@ -202,7 +202,7 @@ curl -X POST http://127.0.0.1:8000/api/recommendations \
 ## 테스트
 
 ```bash
-python -m py_compile front_end/server.py front_end/message_store.py python_backend/app.py python_backend/undertone.py python_backend/filesys_mageger.py python_backend/create_answer.py python_backend/answer_verifier.py
+python -m py_compile front_end/server.py front_end/message_store.py python_backend/app.py python_backend/undertone.py python_backend/filesys_manager.py python_backend/create_answer.py python_backend/answer_verifier.py
 python -m unittest discover -s tests -v
 ```
 

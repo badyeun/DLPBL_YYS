@@ -156,7 +156,7 @@ verified = AnswerVerifier().invoke(answers)
     "context_based": []
   },
   "agent_trace": {
-    "filesys_mageger": {},
+    "filesys_manager": {},
     "create_answer": {},
     "answer_verifier": {}
   }
