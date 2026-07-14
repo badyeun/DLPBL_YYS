@@ -76,13 +76,21 @@
   "retrieved_memories": [
     {
       "memory_id": "mem-001",
-      "content": "상대방의 생일은 4월 29일이다.",
+      "category": "fact_based",
+      "content": "내 생일은 4월 29일이야.",
       "evidence_message_ids": ["msg-001"]
     },
     {
       "memory_id": "mem-002",
-      "content": "상대방은 최근 꽃삽와 운동에 관심이 있다.",
+      "category": "person_based",
+      "content": "나는 꽃 선물 받는 걸 좋아해.",
       "evidence_message_ids": ["msg-002"]
+    },
+    {
+      "memory_id": "mem-003",
+      "category": "context_based",
+      "content": "생일 당일에는 아직 별 계획 없어.",
+      "evidence_message_ids": ["msg-003"]
     }
   ]
 }
