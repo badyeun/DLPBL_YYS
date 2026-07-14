@@ -25,12 +25,22 @@ class AnswerCreator:
 
         request = state.get("request", {}) or {}
         memory_context = state.get("memory_context", {}) or {}
-        metadata = request.get("metadata", {}) or {}
-        draft = (request.get("draft") or memory_context.get("current_input", {}).get("draft") or "").strip()
+        draft = (request.get("draft") or "").strip()
         k = _safe_k(request.get("k", 2))
         memories = memory_context.get("retrieved_memories", []) or []
 
-        return memories
+        memory = memories[0]["content"] if memories else "검색된 기억 없음"
+        return {
+            "candidates": [
+                {
+                    "recommendations": {
+                        "fact_based": _items(k, f"기억: {memory}"),
+                        "person_based": _items(k, "생일에 받고 싶은 선물이 있어?"),
+                        "context_based": _items(k, f"{draft}라고 물어봐."),
+                    }
+                }
+            ]
+        }
 
 
 def get_answer(payload: Dict[str, Any], context: Dict[str, Any]) -> Dict[str, Any]:
@@ -46,18 +56,8 @@ def _safe_k(value: Any) -> int:
         return 2
 
 
-def _items(category: str, label: str, k: int, draft: str, source: str) -> List[Dict[str, Any]]:
-    preview = draft[:24] if draft else "현재 입력"
-    return [
-        {
-            "rank": idx,
-            "category": category,
-            "text": f"[{label} 후보 더미 {idx}] '{preview}'에 이어 쓸 수 있는 맥락 단서입니다.",
-            "confidence": 0.5,
-            "source": source,
-        }
-        for idx in range(1, k + 1)
-    ]
+def _items(k: int, text: str) -> List[Dict[str, Any]]:
+    return [{"text": f"{text} ({idx})"} for idx in range(1, k + 1)]
 
 
 def _context_candidate(draft: str, k: int, memory_context: Dict[str, Any]) -> Dict[str, Any]:

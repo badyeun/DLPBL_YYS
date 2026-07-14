@@ -67,11 +67,10 @@ class UnderTone:
         # Agent data-flow contract from agent.md / architecture doc.
         context = get_context(payload)
         answers = get_answer(payload, context)
-        print(answers)                                  # 이거 뜨기만하면된다.
-        verified_answer = verify_answer(answers)        # 이시카없음.
+        print(answers)                                  # 중간 JSON 확인
+        verified_answer = verify_answer(answers)
 
-        # Keep the existing frontend API response shape stable.
-        return "히히성공!"
+        return "히히"
 
 
 def _safe_k(value: Any) -> int:
@@ -88,6 +87,21 @@ def _take_k(items: list[Dict[str, Any]], k: int) -> list[Dict[str, Any]]:
     return selected
 
 
-sample_payload = ... # 승민이가 정한 dict데이터
+sample_payload = {
+    "draft": "생일에 그때 뭐 해?",
+    "k": 2,
+    "metadata": {
+        "session_id": "default-1to1",
+        "conversation_date": "2026-07-14",
+    },
+    "recent_messages": [
+        {
+            "id": "msg-001",
+            "content": {
+                "text": "내 생일은 4월 29일이야."
+            }
+        }
+    ]
+}  # 승민이가 정한 dict데이터
 app = UnderTone()
 print(app.recommend_from_draft(sample_payload))

@@ -50,16 +50,9 @@ class FileSysManager:
         k = _safe_k(state.get("k", 2))
 
         return {
-            "recommendations": {
-                "fact_based": "...",
-                "person_based": "...",
-                "context_based": "...",
-            },
-            "metadata": {
-                "index": 1,
-                "conversation_date": "2026-07-13",
-                "id": "2026-07-13-000003-d88c85c9",
-            }
+            "retrieved_memories": [
+                {"content": "상대방의 생일은 4월 29일이다."}
+            ]
         }
 
 

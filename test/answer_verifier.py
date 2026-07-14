@@ -41,40 +41,12 @@ class AnswerVerifier:
             "person_based": [],
             "context_based": [],
         }
-        used_candidate_ids: List[str] = []
-        evidence_message_ids: List[Any] = []
-
         for candidate in candidates:
-            candidate_id = candidate.get("candidate_id")
-            if candidate_id:
-                used_candidate_ids.append(candidate_id)
-            evidence_message_ids.extend(candidate.get("evidence_message_ids", []) or [])
             for category, items in (candidate.get("recommendations", {}) or {}).items():
                 if category in recommendations:
                     recommendations[category].extend(items or [])
 
-        recommendations = {category: _rerank(items) for category, items in recommendations.items()}
-
-        return {
-            "ok": True,
-            "agent_id": self.agent_id,
-            "module": "answer_verifier",
-            "decision": {
-                "strategy": "merge_context_and_rag_dummy",
-                "selected_candidate_ids": used_candidate_ids,
-                "reason": "더미 단계에서는 context 기반 후보와 RAG 기반 후보를 카테고리별로 병합합니다.",
-                "checks": {
-                    "context_fit": "not_evaluated_dummy",
-                    "groundedness": "not_evaluated_dummy",
-                    "recency": "not_evaluated_dummy",
-                    "non_duplication": "rank_only_dummy",
-                },
-            },
-            "recommendations": recommendations,
-            "displayable": True,
-            "evidence_message_ids": sorted(set(str(x) for x in evidence_message_ids)),
-            "verified_at": datetime.now(timezone.utc).isoformat(),
-        }
+        return {"recommendations": recommendations}
 
 
 def verify_answer(answers: Dict[str, Any]) -> Dict[str, Any]:
@@ -90,3 +62,25 @@ def _rerank(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         copied["rank"] = idx
         reranked.append(copied)
     return reranked
+
+
+if __name__ == "__main__":
+    sample_answers = {
+        "candidates": [
+            {
+                "recommendations": {
+                    "fact_based": [
+                        {"text": "상대방의 생일은 4월 29일이다."}
+                    ],
+                    "person_based": [
+                        {"text": "생일에 받고 싶은 선물이 있어?"}
+                    ],
+                    "context_based": [
+                        {"text": "생일에 그때 뭐 해?"}
+                    ],
+                }
+            }
+        ]
+    }
+
+    print(verify_answer(sample_answers))
