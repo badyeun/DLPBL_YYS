@@ -1,8 +1,8 @@
-# filesys_mageger.py 모듈 계약 보고서
+# filesys_manager.py 모듈 계약 보고서
 
 ## 1. 담당 역할
 
-`filesys_mageger.py`는 **기억관리 에이전트** 담당 모듈입니다.
+`filesys_manager.py`는 **기억관리 에이전트** 담당 모듈입니다.
 
 팀원이 나중에 구현해야 할 실제 기능:
 
@@ -14,12 +14,12 @@
 
 현재 구현은 실제 파일 검색/RAG 없이 더미 dictionary만 반환합니다.
 
-> 파일명은 `agent.md` 요구사항의 `filesys_mageger.py` 철자를 그대로 사용합니다.
+> 파일명은 올바른 manager 철자를 사용한 `filesys_manager.py`입니다.
 
 ## 2. 주요 진입점
 
 ```python
-from filesys_mageger import get_context
+from filesys_manager import get_context
 
 context = get_context(payload)
 ```
@@ -27,7 +27,7 @@ context = get_context(payload)
 또는 클래스 직접 사용:
 
 ```python
-from filesys_mageger import FileSysManager
+from filesys_manager import FileSysManager
 
 context = FileSysManager().invoke(payload)
 ```
@@ -70,7 +70,7 @@ context = FileSysManager().invoke(payload)
 {
   "ok": true,
   "agent_id": "filesys-manager-dummy",
-  "module": "filesys_mageger",
+  "module": "filesys_manager",
   "current_input": {
     "draft": "민지야 생일때 뭐하고싶다 햇었지? 아 근ㄷ",
     "draft_length": 23,
@@ -93,7 +93,7 @@ context = FileSysManager().invoke(payload)
       "importance": 0.5,
       "evidence_message_ids": ["dummy-message-1"],
       "mentioned_at": "2026-07-13",
-      "source": "filesys_mageger_dummy"
+      "source": "filesys_manager_dummy"
     }
   ],
   "memory_updates": [
@@ -112,7 +112,7 @@ context = FileSysManager().invoke(payload)
 | --- | --- | --- |
 | `ok` | boolean | 모듈 처리 성공 여부. 정상 출력이면 `true`. |
 | `agent_id` | string | 이 모듈 구현체 ID. |
-| `module` | string | 모듈명. 현재 `filesys_mageger`. |
+| `module` | string | 모듈명. 현재 `filesys_manager`. |
 | `current_input` | object | 현재 draft와 세션 메타데이터를 정리한 객체. |
 | `short_term_context.summary` | string | 최근 대화 요약. 실제 구현에서는 최근 N개 메시지 기반. |
 | `short_term_context.recent_messages` | array | 답변 생성 모듈이 참조할 수 있는 최근 원문 메시지. |

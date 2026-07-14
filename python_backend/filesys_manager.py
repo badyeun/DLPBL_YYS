@@ -3,7 +3,7 @@
 팀원 담당 범위:
 - 이 파일은 나중에 LangGraph 기반 "기억관리 에이전트"로 교체될 수 있다.
 - 현재 구현은 실제 RAG/파일 검색 없이 input-output 규칙을 보여주는 더미다.
-- 파일명 `filesys_mageger.py`는 현재 agent.md 요구사항의 철자를 그대로 따른다.
+- 파일명은 올바른 manager 철자를 사용한 `filesys_manager.py`다.
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ class FileSysManager:
         return {
             "ok": True,
             "agent_id": self.agent_id,
-            "module": "filesys_mageger",
+            "module": "filesys_manager",
             "current_input": {
                 "draft": draft,
                 "draft_length": len(draft),
@@ -105,7 +105,7 @@ def _dummy_memories(k: int, draft: str, metadata: Dict[str, Any]) -> List[Dict[s
             "importance": 0.5,
             "evidence_message_ids": [f"dummy-message-{idx}"],
             "mentioned_at": base_date,
-            "source": "filesys_mageger_dummy",
+            "source": "filesys_manager_dummy",
         }
         for idx, (category, label) in enumerate(
             [
