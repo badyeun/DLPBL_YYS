@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+.env
 
 # Runtime/local state
 .omx/
@@ -14,6 +15,7 @@ venv/
 # Keep data/.gitkeep so the required directory exists in the repository.
 data/**/*.jsonl
 data/**/assets/
+data/simple_rag_chroma/
 
 # Temporary files
 /tmp/
