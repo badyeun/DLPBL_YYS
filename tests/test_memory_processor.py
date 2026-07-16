@@ -160,6 +160,41 @@ class MemoryProcessorTest(unittest.TestCase):
         )
 
 
+    def test_past_expiration_date_falls_back_to_default_window(self) -> None:
+        # LLM이 대화 날짜(2026-07-16)보다 과거인 만료일을 주면 저장 즉시 만료된다.
+        # 이 경우 기본 유효기간(대화일+7일)으로 대체되어야 한다.
+        processor = MemoryProcessor(
+            llm=FakeStructuredLLM(
+                MemoryProcessingResult(
+                    processed_memories=[
+                        ProcessedMemoryCandidate(
+                            category="context_based",
+                            content="경기 볼 장소를 금요일 전까지 정해야 해.",
+                            evidence_message_ids=["friend-msg-001"],
+                            expires_on="2026-07-15",
+                        )
+                    ]
+                )
+            )
+        )
+        result = processor.process(
+            {
+                "metadata": {
+                    "session_id": "s",
+                    "conversation_date": "2026-07-16",
+                    "id": "user-min",
+                },
+                "recent_messages": [
+                    {
+                        "message_id": "friend-msg-001",
+                        "text": "경기 볼 장소는 아직 못 정했어.",
+                    }
+                ],
+            }
+        )
+        self.assertEqual(result["memories"][0]["expires_on"], "2026-07-23")
+
+
 class FakeRAG:
     def __init__(self) -> None:
         self.retrieve_calls = []

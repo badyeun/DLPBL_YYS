@@ -377,11 +377,9 @@ class MemoryProcessor:
                 )
 
             expires_on = candidate.expires_on
-            if candidate.category == "context_based" and not expires_on:
-                expires_on = (conversation_date + timedelta(days=7)).isoformat()
             if expires_on:
                 try:
-                    _safe_date(expires_on)
+                    parsed_expiry = _safe_date(expires_on)
                 except ValueError:
                     rejections.append(
                         {
@@ -391,6 +389,12 @@ class MemoryProcessor:
                         }
                     )
                     continue
+                # 대화 날짜보다 이르거나 같은 만료일은 저장 즉시 만료되어 검색에서
+                # 사라진다. LLM이 이런 날짜를 주면 기본 유효기간(7일)으로 대체한다.
+                if parsed_expiry <= conversation_date:
+                    expires_on = (conversation_date + timedelta(days=7)).isoformat()
+            if candidate.category == "context_based" and not expires_on:
+                expires_on = (conversation_date + timedelta(days=7)).isoformat()
 
             memory = {
                 "memory_id": memory_id,
