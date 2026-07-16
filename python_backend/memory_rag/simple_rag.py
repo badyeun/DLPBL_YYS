@@ -208,16 +208,21 @@ class SimpleMemoryRAG:
         reference_date = _safe_date(conversation_date)
         memories_by_category: Dict[str, list[Dict[str, Any]]] = {}
 
+        # Embed the draft once and reuse the vector for all three category
+        # searches. Chroma's by-vector search returns the raw L2 distance, so we
+        # apply the same normalization configured for the query-based path.
+        query_vector = self.embeddings.embed_query(query)
+        fetch_count = min(
+            max(self.count, 1),
+            max(
+                safe_bundle_count * RAG_FETCH_MULTIPLIER,
+                safe_bundle_count,
+            ),
+        )
+
         for category in CATEGORY_ORDER:
-            fetch_count = min(
-                max(self.count, 1),
-                max(
-                    safe_bundle_count * RAG_FETCH_MULTIPLIER,
-                    safe_bundle_count,
-                ),
-            )
-            results = self.vectorstore.similarity_search_with_relevance_scores(
-                query=query,
+            raw_results = self.vectorstore.similarity_search_by_vector_with_relevance_scores(
+                embedding=query_vector,
                 k=fetch_count,
                 filter={
                     "$and": [
@@ -226,6 +231,10 @@ class SimpleMemoryRAG:
                     ]
                 },
             )
+            results = [
+                (document, _l2_distance_to_cosine_relevance(distance))
+                for document, distance in raw_results
+            ]
             category_memories = []
 
             for document, relevance_score in results:
