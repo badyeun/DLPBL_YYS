@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "task": "answer_recommendation_ground_truth",
+  "category": "스포츠_및_e스포츠",
+  "source": {
+    "raw_id": "038372",
+    "topic": "스포츠 및 e스포츠",
+    "keyword": "이강인 아시안게임 '황선홍호' 합류 확정",
+    "last_utterance_id": "038372.16"
+  },
+  "payload": {
+    "draft": "그러게.. 우리가 열심히 응원해주자!",
+    "id": "0119",
+    "recent_messages": "0062: 아..그렇구낭. 어쨌든 이강인 선수가 황선홍호에 합류해서 너무 다행이다ㅠㅠ.\n0119: ㅋㅋ그러겡. 덕분에 이번 아시안게임 축구 경기도 진짜 재밌을 듯.\n0062: 진짜 설렌다.. 이강인 선수가 뛰어난 선수라고 하던데, 실력이 어느 정도야?\n0119: 이강인 선수는 2019년 국제축구연맹 20세 이하 월드컵 준우승을 이끌며 대회 최우수선수에게 주는 골든볼을 수상한 전적이 있어. 그만큼 실력이 뛰어난 선수임.\n0062: 그렇구낭. 혹시 최근에 부상을 입었다거나 하진 않았지?\n0119: 최근 경기에서 왼쪽 대퇴사두근을 다쳐서 9월 영국에서 열린 A매치 웨일스, 사우디 아라비아 2연전에 결장했었엉.\n0062: 헐.. 몸 상태는 괜찮은가ㅠㅠ. 아시안게임에서는 다치지 않았음 좋겠다ㅠㅠ.\n0119: 그러게.. 우리가 열심히 응원해주자!",
+    "recommendations": {
+      "fact_based": [
+        {
+          "text": "이강인 선수가 아시안게임에 나온다는 점을 언급해 보세요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "이강인은 이번 아시안게임 축구 대표팀에 합류하기로 했고 도르트문트와의 UEFA 챔피언스리그 홈 경기 뒤 합류할 예정이에요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "아시안게임은 FIFA 공식 일정이 아니라 PSG에 차출 의무가 없어 소속팀과 협의가 필요했다고 했어요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ],
+      "person_based": [
+        {
+          "text": "상대가 축구를 기대하고 있으니 같이 응원하자는 답변이 좋아요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "두 사람은 07월 13일부터 아시안게임 축구와 이강인 합류를 매우 기대하고 기뻐했어요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "상대는 이강인 합류 소식과 대표팀 경기를 기대하는 흐름에서 응원하자는 말을 하고 있어요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ],
+      "context_based": [
+        {
+          "text": "경기를 재밌게 보자는 분위기로 마무리해 보세요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "마지막 응원 발화는 07월 13일에 나눈 아시안게임 개막과 이강인 대표팀 합류 기대를 복원해야 문맥이 선명해요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "이강인이 황선홍호에 합류해서 다행이라는 앞선 흐름을 받아, 같이 열심히 응원하자는 상황이에요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ]
+    }
+  },
+  "ground_truth": {
+    "fact_based": {
+      "label": "사실·사건 기반",
+      "items": [
+        {
+          "text": "이강인 선수는 이번 아시안게임 축구 대표팀에 합류하기로 했고, 도르트문트와의 UEFA 챔피언스리그 홈 경기를 마친 뒤 합류할 예정이다.",
+          "evidence_source_indexes": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "evidence": [
+            {
+              "source_index": 3,
+              "utterance_id": "038372.3",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 3,
+              "id": "0062",
+              "text": "난 축구가 제일 기대돼. 이번 2022 항저우아시안게임에 이강인 선수도 합류한대?"
+            },
+            {
+              "source_index": 4,
+              "utterance_id": "038372.4",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 4,
+              "id": "0119",
+              "text": "당근이지. 내가 방금 전에 이강인 선수가 이번 아시안게임 축구 대표팀에 합류한다는 소식 뉴스에서 보고 왔엉."
+            },
+            {
+              "source_index": 5,
+              "utterance_id": "038372.5",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 5,
+              "id": "0062",
+              "text": "헐랭. 너무 좋다~. 아시안게임 대표팀에는 언제 합류한대?"
+            },
+            {
+              "source_index": 6,
+              "utterance_id": "038372.6",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 6,
+              "id": "0119",
+              "text": "도르트문트와의 유럽축구연맹 챔피언스리그 홈 경기를 마친 뒤에 바로 합류하기로 했댕. 현재 이강인 선수가 소속된 PSG랑 협의했더라고."
+            }
+          ]
+        },
+        {
+          "text": "아시안게임은 FIFA 공식 일정 대회가 아니어서 소속팀 PSG에 차출 의무가 없어 협의가 필요했다.",
+          "evidence_source_indexes": [
+            6,
+            7,
+            8
+          ],
+          "evidence": [
+            {
+              "source_index": 6,
+              "utterance_id": "038372.6",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 6,
+              "id": "0119",
+              "text": "도르트문트와의 유럽축구연맹 챔피언스리그 홈 경기를 마친 뒤에 바로 합류하기로 했댕. 현재 이강인 선수가 소속된 PSG랑 협의했더라고."
+            },
+            {
+              "source_index": 7,
+              "utterance_id": "038372.7",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 7,
+              "id": "0062",
+              "text": "엥, 왜 PSG랑 협의를 해? 선수가 아시안게임에 자국 국가대표로 출전하는 거면 무조건 차출 해야 하는 거 아님?"
+            },
+            {
+              "source_index": 8,
+              "utterance_id": "038372.8",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 8,
+              "id": "0119",
+              "text": "아시안게임은 국제축구연맹, 그러니까 FIFA 공식 일정에 따른 대회가 아니라 차출 의무가 없댕."
+            }
+          ]
+        },
+        {
+          "text": "두 사람은 아시안게임이 개막해 재미있는 경기와 축구 경기를 볼 수 있다는 점을 기대하고 있었다.",
+          "evidence_source_indexes": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "source_index": 1,
+              "utterance_id": "038372.1",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 1,
+              "id": "0062",
+              "text": "드디어 아시안게임 개막했다~. 재밌는 경기 실컷 볼 수 있어서 너무 신나ㅎㅎ."
+            },
+            {
+              "source_index": 2,
+              "utterance_id": "038372.2",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 2,
+              "id": "0119",
+              "text": "ㅎㅎ나도 그래. 어떤 꾸르잼 경기를 볼 수 있을지 너무 기대된다."
+            },
+            {
+              "source_index": 3,
+              "utterance_id": "038372.3",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 3,
+              "id": "0062",
+              "text": "난 축구가 제일 기대돼. 이번 2022 항저우아시안게임에 이강인 선수도 합류한대?"
+            },
+            {
+              "source_index": 4,
+              "utterance_id": "038372.4",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 4,
+              "id": "0119",
+              "text": "당근이지. 내가 방금 전에 이강인 선수가 이번 아시안게임 축구 대표팀에 합류한다는 소식 뉴스에서 보고 왔엉."
+            }
+          ]
+        }
+      ]
+    },
+    "person_based": {
+      "label": "관계·인물 이해",
+      "items": [
+        {
+          "text": "두 사람은 아시안게임 축구와 이강인 선수의 대표팀 합류 소식을 매우 기대하고 기뻐한다.",
+          "evidence_source_indexes": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "source_index": 1,
+              "utterance_id": "038372.1",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 1,
+              "id": "0062",
+              "text": "드디어 아시안게임 개막했다~. 재밌는 경기 실컷 볼 수 있어서 너무 신나ㅎㅎ."
+            },
+            {
+              "source_index": 2,
+              "utterance_id": "038372.2",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 2,
+              "id": "0119",
+              "text": "ㅎㅎ나도 그래. 어떤 꾸르잼 경기를 볼 수 있을지 너무 기대된다."
+            },
+            {
+              "source_index": 3,
+              "utterance_id": "038372.3",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 3,
+              "id": "0062",
+              "text": "난 축구가 제일 기대돼. 이번 2022 항저우아시안게임에 이강인 선수도 합류한대?"
+            },
+            {
+              "source_index": 4,
+              "utterance_id": "038372.4",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 4,
+              "id": "0119",
+              "text": "당근이지. 내가 방금 전에 이강인 선수가 이번 아시안게임 축구 대표팀에 합류한다는 소식 뉴스에서 보고 왔엉."
+            }
+          ]
+        },
+        {
+          "text": "speakerB는 이강인 합류 뉴스와 PSG 협의 배경을 알고 speakerA에게 설명해준다.",
+          "evidence_source_indexes": [
+            4,
+            6,
+            8
+          ],
+          "evidence": [
+            {
+              "source_index": 4,
+              "utterance_id": "038372.4",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 4,
+              "id": "0119",
+              "text": "당근이지. 내가 방금 전에 이강인 선수가 이번 아시안게임 축구 대표팀에 합류한다는 소식 뉴스에서 보고 왔엉."
+            },
+            {
+              "source_index": 6,
+              "utterance_id": "038372.6",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 6,
+              "id": "0119",
+              "text": "도르트문트와의 유럽축구연맹 챔피언스리그 홈 경기를 마친 뒤에 바로 합류하기로 했댕. 현재 이강인 선수가 소속된 PSG랑 협의했더라고."
+            },
+            {
+              "source_index": 8,
+              "utterance_id": "038372.8",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 8,
+              "id": "0119",
+              "text": "아시안게임은 국제축구연맹, 그러니까 FIFA 공식 일정에 따른 대회가 아니라 차출 의무가 없댕."
+            }
+          ]
+        }
+      ]
+    },
+    "context_based": {
+      "label": "대화 상황 기억",
+      "items": [
+        {
+          "text": "마지막 발화의 '우리가 열심히 응원해주자'는 말은 07월 13일에 나눈 이강인의 아시안게임 합류 기대와 축구 응원 분위기를 복원해야 문맥이 선명하다.",
+          "evidence_source_indexes": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "evidence": [
+            {
+              "source_index": 1,
+              "utterance_id": "038372.1",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 1,
+              "id": "0062",
+              "text": "드디어 아시안게임 개막했다~. 재밌는 경기 실컷 볼 수 있어서 너무 신나ㅎㅎ."
+            },
+            {
+              "source_index": 2,
+              "utterance_id": "038372.2",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 2,
+              "id": "0119",
+              "text": "ㅎㅎ나도 그래. 어떤 꾸르잼 경기를 볼 수 있을지 너무 기대된다."
+            },
+            {
+              "source_index": 3,
+              "utterance_id": "038372.3",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 3,
+              "id": "0062",
+              "text": "난 축구가 제일 기대돼. 이번 2022 항저우아시안게임에 이강인 선수도 합류한대?"
+            },
+            {
+              "source_index": 4,
+              "utterance_id": "038372.4",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 4,
+              "id": "0119",
+              "text": "당근이지. 내가 방금 전에 이강인 선수가 이번 아시안게임 축구 대표팀에 합류한다는 소식 뉴스에서 보고 왔엉."
+            },
+            {
+              "source_index": 6,
+              "utterance_id": "038372.6",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 6,
+              "id": "0119",
+              "text": "도르트문트와의 유럽축구연맹 챔피언스리그 홈 경기를 마친 뒤에 바로 합류하기로 했댕. 현재 이강인 선수가 소속된 PSG랑 협의했더라고."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ground_truth_labels": {
+    "fact_based": "사실·사건 기반",
+    "person_based": "관계·인물 이해",
+    "context_based": "대화 상황 기억"
+  }
+}

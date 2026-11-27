@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "task": "answer_recommendation_ground_truth",
+  "category": "여행_관광_및_명소",
+  "source": {
+    "raw_id": "099700",
+    "topic": "여행, 관광 및 명소",
+    "keyword": "백종원의 예산시장",
+    "last_utterance_id": "099700.16"
+  },
+  "payload": {
+    "draft": "ㅇㅇ 나도 다시 가고싶다 ㅠㅠ. 새로운 맛집 있으면 나도 알려줘!",
+    "id": "0119",
+    "recent_messages": "0054: 다행이다. 나는 내일 가니까 평일이라 괜찮겠어 ㅋㅋ. 너는 가서 뭐 먹어봤어?\n0119: 거기에 선봉국수집이 있는데, 멸치국수랑 비빔국수 팔거든. 진짜 별미야.\n0054: 그 맛 넘 궁금타 ㅎㅎ. 나도 가서 먹어봐야지. 혹시 포장할만한 것들도 팔아?\n0119: ㅇㅇ 사과당이라고 사과로 만든 파이 박스포장해서 많이 사더라. 예산이 사과가 유명하거든.\n0054: 오호, 집 올라오는 길에 사서 차에서 먹어야겠다 ㅎㅎ.\n0119: 그래, 인생 뭐 있냐. 복세편살하는거지.\n0054: ㅋㅋ 그래. 알려줘서 고마웡. 잘 다녀오께!\n0119: ㅇㅇ 나도 다시 가고싶다 ㅠㅠ. 새로운 맛집 있으면 나도 알려줘!",
+    "recommendations": {
+      "fact_based": [
+        {
+          "text": "예산시장에 가면 맛집 정보를 참고하라고 추천해 보세요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "예산시장 선봉국수집에서는 멸치국수와 비빔국수를 팔고 별미라고 추천받았어요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "사과당에서는 예산 사과로 만든 파이를 박스 포장해서 많이 산다고 했어요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ],
+      "person_based": [
+        {
+          "text": "상대가 여행을 다녀오려 하니 잘 다녀오라는 답변이 어울려요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "speakerA는 같은 날 예산시장 먹거리 추천을 듣고 국수와 사과 파이를 먹어보려는 기대감을 보였어요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "speakerB는 예산시장에 다시 가고 싶어 하며 새로운 맛집을 알게 되면 공유해달라고 부탁하고 있어요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ],
+      "context_based": [
+        {
+          "text": "여행 후기를 알려달라고 자연스럽게 답해 보세요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "지금은 같은 날 예산시장 먹거리 추천을 마친 뒤 잘 다녀오라는 말과 새 맛집 공유 요청이 이어지는 상황이에요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "마지막 발화는 여행 추천을 마친 뒤, 다녀와서 새로 찾은 맛집을 알려달라는 친근한 후속 요청이에요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ]
+    }
+  },
+  "ground_truth": {
+    "fact_based": {
+      "label": "사실·사건 기반",
+      "items": [
+        {
+          "text": "예산시장 선봉국수집에서는 멸치국수와 비빔국수를 팔고, speakerB는 이를 별미라고 추천했다.",
+          "evidence_source_indexes": [
+            10,
+            11
+          ],
+          "evidence": [
+            {
+              "source_index": 10,
+              "utterance_id": "099700.10",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 2,
+              "id": "0119",
+              "text": "거기에 선봉국수집이 있는데, 멸치국수랑 비빔국수 팔거든. 진짜 별미야."
+            },
+            {
+              "source_index": 11,
+              "utterance_id": "099700.11",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 3,
+              "id": "0054",
+              "text": "그 맛 넘 궁금타 ㅎㅎ. 나도 가서 먹어봐야지. 혹시 포장할만한 것들도 팔아?"
+            }
+          ]
+        },
+        {
+          "text": "사과당에서는 예산 사과로 만든 파이를 박스 포장해 많이 산다고 언급됐다.",
+          "evidence_source_indexes": [
+            12,
+            13
+          ],
+          "evidence": [
+            {
+              "source_index": 12,
+              "utterance_id": "099700.12",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 4,
+              "id": "0119",
+              "text": "ㅇㅇ 사과당이라고 사과로 만든 파이 박스포장해서 많이 사더라. 예산이 사과가 유명하거든."
+            },
+            {
+              "source_index": 13,
+              "utterance_id": "099700.13",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 5,
+              "id": "0054",
+              "text": "오호, 집 올라오는 길에 사서 차에서 먹어야겠다 ㅎㅎ."
+            }
+          ]
+        },
+        {
+          "text": "speakerA는 집에 올라오는 길에 사과 파이를 사서 차에서 먹어보겠다고 했다.",
+          "evidence_source_indexes": [
+            12,
+            13
+          ],
+          "evidence": [
+            {
+              "source_index": 12,
+              "utterance_id": "099700.12",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 4,
+              "id": "0119",
+              "text": "ㅇㅇ 사과당이라고 사과로 만든 파이 박스포장해서 많이 사더라. 예산이 사과가 유명하거든."
+            },
+            {
+              "source_index": 13,
+              "utterance_id": "099700.13",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 5,
+              "id": "0054",
+              "text": "오호, 집 올라오는 길에 사서 차에서 먹어야겠다 ㅎㅎ."
+            }
+          ]
+        }
+      ]
+    },
+    "person_based": {
+      "label": "관계·인물 이해",
+      "items": [
+        {
+          "text": "speakerA는 예산시장 먹거리 추천을 듣고 선봉국수와 사과 파이를 먹어보려는 기대감을 보인다.",
+          "evidence_source_indexes": [
+            11,
+            13,
+            15
+          ],
+          "evidence": [
+            {
+              "source_index": 11,
+              "utterance_id": "099700.11",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 3,
+              "id": "0054",
+              "text": "그 맛 넘 궁금타 ㅎㅎ. 나도 가서 먹어봐야지. 혹시 포장할만한 것들도 팔아?"
+            },
+            {
+              "source_index": 13,
+              "utterance_id": "099700.13",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 5,
+              "id": "0054",
+              "text": "오호, 집 올라오는 길에 사서 차에서 먹어야겠다 ㅎㅎ."
+            },
+            {
+              "source_index": 15,
+              "utterance_id": "099700.15",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 7,
+              "id": "0054",
+              "text": "ㅋㅋ 그래. 알려줘서 고마웡. 잘 다녀오께!"
+            }
+          ]
+        },
+        {
+          "text": "speakerB는 예산시장에 다시 가고 싶어 하며 speakerA에게 새로운 맛집을 알게 되면 공유해달라고 부탁한다.",
+          "evidence_source_indexes": [
+            14,
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "source_index": 14,
+              "utterance_id": "099700.14",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 6,
+              "id": "0119",
+              "text": "그래, 인생 뭐 있냐. 복세편살하는거지."
+            },
+            {
+              "source_index": 15,
+              "utterance_id": "099700.15",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 7,
+              "id": "0054",
+              "text": "ㅋㅋ 그래. 알려줘서 고마웡. 잘 다녀오께!"
+            },
+            {
+              "source_index": 16,
+              "utterance_id": "099700.16",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 8,
+              "id": "0119",
+              "text": "ㅇㅇ 나도 다시 가고싶다 ㅠㅠ. 새로운 맛집 있으면 나도 알려줘!"
+            }
+          ]
+        }
+      ]
+    },
+    "context_based": {
+      "label": "대화 상황 기억",
+      "items": [
+        {
+          "text": "마지막 발화는 07월 14일 같은 날 예산시장 먹거리 추천을 마친 뒤, speakerA가 잘 다녀오겠다고 하자 speakerB가 새 맛집을 알려달라고 하는 상황이다.",
+          "evidence_source_indexes": [
+            10,
+            11,
+            12,
+            13,
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "source_index": 10,
+              "utterance_id": "099700.10",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 2,
+              "id": "0119",
+              "text": "거기에 선봉국수집이 있는데, 멸치국수랑 비빔국수 팔거든. 진짜 별미야."
+            },
+            {
+              "source_index": 11,
+              "utterance_id": "099700.11",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 3,
+              "id": "0054",
+              "text": "그 맛 넘 궁금타 ㅎㅎ. 나도 가서 먹어봐야지. 혹시 포장할만한 것들도 팔아?"
+            },
+            {
+              "source_index": 12,
+              "utterance_id": "099700.12",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 4,
+              "id": "0119",
+              "text": "ㅇㅇ 사과당이라고 사과로 만든 파이 박스포장해서 많이 사더라. 예산이 사과가 유명하거든."
+            },
+            {
+              "source_index": 13,
+              "utterance_id": "099700.13",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 5,
+              "id": "0054",
+              "text": "오호, 집 올라오는 길에 사서 차에서 먹어야겠다 ㅎㅎ."
+            },
+            {
+              "source_index": 15,
+              "utterance_id": "099700.15",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 7,
+              "id": "0054",
+              "text": "ㅋㅋ 그래. 알려줘서 고마웡. 잘 다녀오께!"
+            },
+            {
+              "source_index": 16,
+              "utterance_id": "099700.16",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 8,
+              "id": "0119",
+              "text": "ㅇㅇ 나도 다시 가고싶다 ㅠㅠ. 새로운 맛집 있으면 나도 알려줘!"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ground_truth_labels": {
+    "fact_based": "사실·사건 기반",
+    "person_based": "관계·인물 이해",
+    "context_based": "대화 상황 기억"
+  }
+}

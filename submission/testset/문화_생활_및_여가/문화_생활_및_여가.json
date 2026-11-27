@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "task": "answer_recommendation_ground_truth",
+  "category": "문화_생활_및_여가",
+  "source": {
+    "raw_id": "272961",
+    "topic": "문화 생활 및 여가",
+    "keyword": "히사이시 조, 지브리 영화 음악 콘서트",
+    "last_utterance_id": "272961.20"
+  },
+  "payload": {
+    "draft": "나도 같이가자! 피켓팅을 뚫고 한 번 가보자고!",
+    "id": "0141",
+    "recent_messages": "0106: 좋아! 근데 다른 시리즈도 있는 거 같던데 아는 거 있어?\n0141: 10월 21일에는 대구 덕호 문화 센터에서 솔로이스츠 콘서트부터 시작돼. 그리고 11월에는 재패니메이션 OST 콘서트도 있어.\n0106: 대구 덕호 문화 센터에서 솔로이스츠 콘서트는 뭐하는 거야?\n0141: 지역 유망 예술가 발굴 프로젝트 시리즈로, 10월에 시작돼. 지역 예술가들의 공연인만큼 더욱 기대돼!\n0106: 알겠어. 여러 가지 다양한 콘서트가 있어서 좋네. 뭐가 또 있을까 궁금해.\n0141: 11월에는 재패니메이션 OST 콘서트가 열려. 애니메이션 음악 좋아하는 사람에게는 참 좋은 기회일 거야.\n0106: 너무 다양한 프로그램이 많네. 이건 티켓 언제 예매할 수 있어?\n0141: 재패니메이션 OST 콘서트는 10월 28일에 티켓링크를 통해 2차 티켓이 추가로 오픈돼!\n0106: 이지클래식에서 기획하는 콘서트들은 정말 특색 있어 보여. 이번엔 꼭 가봐야겠다.\n0141: 나도 같이가자! 피켓팅을 뚫고 한 번 가보자고!",
+    "recommendations": {
+      "fact_based": [
+        {
+          "text": "콘서트 예매 일정을 다시 확인해 보라고 추천해 보세요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "이지클래식의 히사이시조 영화음악 앙코르 콘서트는 10월 28일 천마아트센터 챔버홀에서 열려요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "히사이시조 콘서트 예매는 9월 1일 오전 9시에 인터파크 티켓에서 시작된다고 했어요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ],
+      "person_based": [
+        {
+          "text": "상대가 콘서트에 관심 있어 보이니 같이 가자는 분위기로 답해 보세요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "두 사람 모두 히사이시조 영화음악 콘서트에 관심이 많고, 예매 정보까지 확인한 상태예요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "상대가 콘서트를 꼭 가보고 싶어 하니 같이 피켓팅을 뚫자는 호응이 자연스러워요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ],
+      "context_based": [
+        {
+          "text": "티켓팅에 성공하자는 응원형 답변을 추천해 보세요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "마지막 발화의 '피켓팅'은 07월 13일에 들은 9월 1일 오전 9시 인터파크 예매 정보를 떠올려야 정확해요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "혼자 가자는 말이 아니라, 앞서 확인한 히사이시조 콘서트 예매에 같이 도전하자는 신나는 흐름이에요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ]
+    }
+  },
+  "ground_truth": {
+    "fact_based": {
+      "label": "사실·사건 기반",
+      "items": [
+        {
+          "text": "이지클래식에서 히사이시조 영화음악 앙코르 콘서트를 열며, 공연은 10월 28일 천마아트센터 챔버홀에서 개최된다.",
+          "evidence_source_indexes": [
+            1,
+            2,
+            4
+          ],
+          "evidence": [
+            {
+              "source_index": 1,
+              "utterance_id": "272961.1",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 1,
+              "id": "0106",
+              "text": "안녕, 너 이지클래식에서 앙코르 콘서트한다는 거 들었어?"
+            },
+            {
+              "source_index": 2,
+              "utterance_id": "272961.2",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 2,
+              "id": "0141",
+              "text": "응, 들었어! 이번에도 히사이시조 영화음악 콘서트를 열 거래."
+            },
+            {
+              "source_index": 4,
+              "utterance_id": "272961.4",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 4,
+              "id": "0141",
+              "text": "10월 28일에 천마아트센터 챔버홀에서 개최된대."
+            }
+          ]
+        },
+        {
+          "text": "히사이시조 콘서트 예매는 9월 1일 오전 9시에 인터파크 티켓을 통해 시작된다.",
+          "evidence_source_indexes": [
+            9,
+            10
+          ],
+          "evidence": [
+            {
+              "source_index": 9,
+              "utterance_id": "272961.9",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 9,
+              "id": "0106",
+              "text": "히사이시조 콘서트 예매하려면 어떻게 해야 돼?"
+            },
+            {
+              "source_index": 10,
+              "utterance_id": "272961.10",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 10,
+              "id": "0141",
+              "text": "9월 1일 오전 9시에 인터파크 티켓을 통해 예매가 시작돼. 놓치지 말고 예매해봐!"
+            }
+          ]
+        },
+        {
+          "text": "공연에는 히사이시조 영화음악뿐 아니라 기쿠지로의 여름, 하나비, 키즈리턴 같은 음악도 준비되어 있다.",
+          "evidence_source_indexes": [
+            7,
+            8
+          ],
+          "evidence": [
+            {
+              "source_index": 7,
+              "utterance_id": "272961.7",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 7,
+              "id": "0106",
+              "text": "어떤 음악이 연주되는 거야?"
+            },
+            {
+              "source_index": 8,
+              "utterance_id": "272961.8",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 8,
+              "id": "0141",
+              "text": "히사이시조의 영화음악부터 기쿠지로의 여름, 하나비, 키즈리턴 같은 드라마음악도 준비됐대."
+            }
+          ]
+        }
+      ]
+    },
+    "person_based": {
+      "label": "관계·인물 이해",
+      "items": [
+        {
+          "text": "두 사람은 히사이시조 영화음악 콘서트에 관심이 크고, speakerA는 개최 정보와 예매 방법을 적극적으로 묻는다.",
+          "evidence_source_indexes": [
+            2,
+            3,
+            4,
+            9,
+            10
+          ],
+          "evidence": [
+            {
+              "source_index": 2,
+              "utterance_id": "272961.2",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 2,
+              "id": "0141",
+              "text": "응, 들었어! 이번에도 히사이시조 영화음악 콘서트를 열 거래."
+            },
+            {
+              "source_index": 3,
+              "utterance_id": "272961.3",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 3,
+              "id": "0106",
+              "text": "오 정말? 히사이시 조 콘서트인줄은 몰랐네. 넘나 좋은걸? 언제 개최되는 거야?"
+            },
+            {
+              "source_index": 4,
+              "utterance_id": "272961.4",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 4,
+              "id": "0141",
+              "text": "10월 28일에 천마아트센터 챔버홀에서 개최된대."
+            },
+            {
+              "source_index": 9,
+              "utterance_id": "272961.9",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 9,
+              "id": "0106",
+              "text": "히사이시조 콘서트 예매하려면 어떻게 해야 돼?"
+            },
+            {
+              "source_index": 10,
+              "utterance_id": "272961.10",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 10,
+              "id": "0141",
+              "text": "9월 1일 오전 9시에 인터파크 티켓을 통해 예매가 시작돼. 놓치지 말고 예매해봐!"
+            }
+          ]
+        },
+        {
+          "text": "speakerB는 콘서트 일정과 예매 정보를 알고 있어 speakerA가 놓치지 말고 예매해보라고 권한다.",
+          "evidence_source_indexes": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "evidence": [
+            {
+              "source_index": 4,
+              "utterance_id": "272961.4",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 4,
+              "id": "0141",
+              "text": "10월 28일에 천마아트센터 챔버홀에서 개최된대."
+            },
+            {
+              "source_index": 6,
+              "utterance_id": "272961.6",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 6,
+              "id": "0141",
+              "text": "권은지 대표가 주최한 거라고 하더라. 권은지, 김은주, 홍재완, 정세영, 우창훈, 안다영 등이 연주할 거래."
+            },
+            {
+              "source_index": 8,
+              "utterance_id": "272961.8",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 8,
+              "id": "0141",
+              "text": "히사이시조의 영화음악부터 기쿠지로의 여름, 하나비, 키즈리턴 같은 드라마음악도 준비됐대."
+            },
+            {
+              "source_index": 10,
+              "utterance_id": "272961.10",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 10,
+              "id": "0141",
+              "text": "9월 1일 오전 9시에 인터파크 티켓을 통해 예매가 시작돼. 놓치지 말고 예매해봐!"
+            }
+          ]
+        }
+      ]
+    },
+    "context_based": {
+      "label": "대화 상황 기억",
+      "items": [
+        {
+          "text": "마지막 발화의 '피켓팅을 뚫고 같이 가자'는 말은 07월 13일에 들은 9월 1일 오전 9시 인터파크 예매 정보와 콘서트 관심을 되살려야 정확히 이해된다.",
+          "evidence_source_indexes": [
+            1,
+            2,
+            3,
+            9,
+            10
+          ],
+          "evidence": [
+            {
+              "source_index": 1,
+              "utterance_id": "272961.1",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 1,
+              "id": "0106",
+              "text": "안녕, 너 이지클래식에서 앙코르 콘서트한다는 거 들었어?"
+            },
+            {
+              "source_index": 2,
+              "utterance_id": "272961.2",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 2,
+              "id": "0141",
+              "text": "응, 들었어! 이번에도 히사이시조 영화음악 콘서트를 열 거래."
+            },
+            {
+              "source_index": 3,
+              "utterance_id": "272961.3",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 3,
+              "id": "0106",
+              "text": "오 정말? 히사이시 조 콘서트인줄은 몰랐네. 넘나 좋은걸? 언제 개최되는 거야?"
+            },
+            {
+              "source_index": 9,
+              "utterance_id": "272961.9",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-13",
+              "index": 9,
+              "id": "0106",
+              "text": "히사이시조 콘서트 예매하려면 어떻게 해야 돼?"
+            },
+            {
+              "source_index": 10,
+              "utterance_id": "272961.10",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-13",
+              "index": 10,
+              "id": "0141",
+              "text": "9월 1일 오전 9시에 인터파크 티켓을 통해 예매가 시작돼. 놓치지 말고 예매해봐!"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ground_truth_labels": {
+    "fact_based": "사실·사건 기반",
+    "person_based": "관계·인물 이해",
+    "context_based": "대화 상황 기억"
+  }
+}

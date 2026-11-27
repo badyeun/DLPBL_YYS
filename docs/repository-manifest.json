@@ -1,0 +1,269 @@
+{
+  "moved_files": {
+    "agent.md": "docs/history/agent.md",
+    "RAG_실행_흐름.md": "docs/architecture/RAG_실행_흐름.md",
+    "answer_verifier_report.md": "docs/history/answer_verifier_report.md",
+    "api.md": "docs/architecture/api.md",
+    "web_report.md": "docs/history/web_report.md",
+    "create_answer_report.md": "docs/history/create_answer_report.md",
+    "01_문제_명확성.md": "docs/planning/01_문제_명확성.md",
+    "report.md": "docs/history/report.md",
+    "01_기획서.md": "docs/planning/01_기획서.md",
+    "입출력_JSON_형식.md": "docs/architecture/입출력_JSON_형식.md",
+    "04_차별성.md": "docs/planning/04_차별성.md",
+    "사이기억_시스템_아키텍처.md": "docs/architecture/사이기억_시스템_아키텍처.md",
+    "02_타당성.md": "docs/planning/02_타당성.md",
+    "README.md": "docs/history/README-original.md",
+    "초안.md": "docs/planning/초안.md",
+    "filesys_manager_report.md": "docs/history/filesys_manager_report.md",
+    "03_참신성.md": "docs/planning/03_참신성.md",
+    "02_UI_예시.html": "docs/planning/02_UI_예시.html",
+    "history/0713웹구현지침/agent.md": "docs/history/0713웹구현지침/agent.md"
+  },
+  "archive_files": [
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/requirements.txt",
+      "destination": "submission/requirements-original.txt",
+      "status": "copied",
+      "sha256": "21173f9c61751c8c8c2690f4fadf361fb7a1672ca09a8b8c5a71d2d8024a1be6"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/test_answer_generator.py",
+      "destination": "submission/test_answer_generator.py",
+      "status": "copied",
+      "sha256": "7dba276a5616c0685dffb3e9d50cfb09282d02799b509be72143c47a07b6653e"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/create_answer 2.py",
+      "status": "omitted-credential-only-duplicate",
+      "canonical": "submission/variants/create_answer.py"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/answer_generator.py",
+      "destination": "submission/answer_generator.py",
+      "status": "copied",
+      "sha256": "241b65b4ada905ede9abf2a925d59da0bca63b09f42ecad220ad2ba8aa6d4c00"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/answer_verifier.py",
+      "destination": "submission/answer_verifier.py",
+      "status": "copied",
+      "sha256": "0072aa8433e9f172898b726f9f654011591320ececa668032da3bf01cdc1fa65"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/create_answer.py",
+      "destination": "submission/variants/create_answer.py",
+      "status": "copied",
+      "sha256": "dc50f3036b3746ee5a03558d4b746e62270a049bf9af42a0a4f8ea4966cbf945"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/api_update_report.md",
+      "destination": "submission/testset/api_update_report.md",
+      "status": "copied",
+      "sha256": "a8f94aee9847f041b909d9413fc32fa1fb5e6c29e754c4a720fb0d467edb4eef"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/front_end/api.md",
+      "destination": "docs/architecture/api.md",
+      "status": "identical-existing",
+      "sha256": "4ae90a1025f28730711121b06d4aedc57450a248631d67eaf67b012dbb62e862"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/여행_관광_및_명소/여행_관광_및_명소_input_state_sample.json",
+      "destination": "submission/testset/여행_관광_및_명소/여행_관광_및_명소_input_state_sample.json",
+      "status": "copied",
+      "sha256": "51ef63be7a331e2622c9fc85019d85b0c89bb5e83e60e02efc277a3cda705de9"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/여행_관광_및_명소/여행_관광_및_명소.json",
+      "destination": "submission/testset/여행_관광_및_명소/여행_관광_및_명소.json",
+      "status": "copied",
+      "sha256": "e60501d3654b7d661937b0089356778c731dd40486ccdd237c6048b9406f9963"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/여행_관광_및_명소/여행_관광_및_명소_report.md",
+      "destination": "submission/testset/여행_관광_및_명소/여행_관광_및_명소_report.md",
+      "status": "copied",
+      "sha256": "416c2baa1eda604fe8a424f521acb236acd74217fbe31e1beb71c72996cff54e"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/정치/정치_input_state_sample.json",
+      "destination": "submission/testset/정치/정치_input_state_sample.json",
+      "status": "copied",
+      "sha256": "d00d41eb2fe529715d70b9b9e5d635f5e04f37bd9895251ad41671b2f81a0d8c"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/정치/정치.json",
+      "destination": "submission/testset/정치/정치.json",
+      "status": "copied",
+      "sha256": "aa0dc812fa007fc01eb3783299b18f733028c2ad635deb433829613593cfca12"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/정치/정치_report.md",
+      "destination": "submission/testset/정치/정치_report.md",
+      "status": "copied",
+      "sha256": "b80bec1fe587b54d010440dd3af4e99dc78f600624b28d23c7bf2df2e1148fc5"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/경제_및_사회/경제_및_사회.json",
+      "destination": "submission/testset/경제_및_사회/경제_및_사회.json",
+      "status": "copied",
+      "sha256": "61c84f9048499025a89f61b94c86c48106362472c835da4131f4e7e459fb6771"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/경제_및_사회/경제_및_사회_input_state_sample.json",
+      "destination": "submission/testset/경제_및_사회/경제_및_사회_input_state_sample.json",
+      "status": "copied",
+      "sha256": "e533de56ec0b9351cc0e15b6247eada355246ad4f09c918b3d68d235155a051a"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/경제_및_사회/경제_및_사회_report.md",
+      "destination": "submission/testset/경제_및_사회/경제_및_사회_report.md",
+      "status": "copied",
+      "sha256": "122e632ab80b24faa1738666c6886380de516c37467d23954475e7d3ff154a56"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/스포츠_및_e스포츠/스포츠_및_e스포츠_report.md",
+      "destination": "submission/testset/스포츠_및_e스포츠/스포츠_및_e스포츠_report.md",
+      "status": "copied",
+      "sha256": "7d6fff4867413e59a86ee95cd13f7aa5a1db84646b0f8170217f750ebea4389b"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/스포츠_및_e스포츠/스포츠_및_e스포츠.json",
+      "destination": "submission/testset/스포츠_및_e스포츠/스포츠_및_e스포츠.json",
+      "status": "copied",
+      "sha256": "a18ed4cd055728783787b3822ad4755ff16dc712bf1518f83fc6d1ecc701c75e"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/스포츠_및_e스포츠/스포츠_및_e스포츠_input_state_sample.json",
+      "destination": "submission/testset/스포츠_및_e스포츠/스포츠_및_e스포츠_input_state_sample.json",
+      "status": "copied",
+      "sha256": "07ef1442e418b1e8ad249bbeca7637e32b5909bbc1d44b56f99c10bd8994ff02"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/문화_생활_및_여가/문화_생활_및_여가_input_state_sample.json",
+      "destination": "submission/testset/문화_생활_및_여가/문화_생활_및_여가_input_state_sample.json",
+      "status": "copied",
+      "sha256": "350119908c98d5e9280a97c169d490e09dc8ef82eed1a04c200eb3a2028df41f"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/문화_생활_및_여가/문화_생활_및_여가.json",
+      "destination": "submission/testset/문화_생활_및_여가/문화_생활_및_여가.json",
+      "status": "copied",
+      "sha256": "71789f99bb2b8f4e50b5e056e1dd08f7ebb23d624e85fe82e31e2623d1b706a7"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/문화_생활_및_여가/문화_생활_및_여가_report.md",
+      "destination": "submission/testset/문화_생활_및_여가/문화_생활_및_여가_report.md",
+      "status": "copied",
+      "sha256": "cac12e20de2e637d33c78832bff350d30ca3cfd7d04f5a0172eb709958f9f75e"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/미용과_패션/미용과_패션_report.md",
+      "destination": "submission/testset/미용과_패션/미용과_패션_report.md",
+      "status": "copied",
+      "sha256": "64f8a18a929a57b67a222ca71e8a02a644d9c223d187051428002eb6162d2715"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/미용과_패션/미용과_패션_input_state_sample.json",
+      "destination": "submission/testset/미용과_패션/미용과_패션_input_state_sample.json",
+      "status": "copied",
+      "sha256": "117b31b5c7ea9634ee9b93be83d509846103916453c0ec9beb5441853ba346e5"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/testset 2/미용과_패션/미용과_패션.json",
+      "destination": "submission/testset/미용과_패션/미용과_패션.json",
+      "status": "copied",
+      "sha256": "c7452a72f42941d682e2965593787d9e5036f6e943f947443f4b5554b842dc8e"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/front_end/front_end/server.py",
+      "destination": "front_end/server.py",
+      "status": "identical-existing",
+      "sha256": "db34afc58735e27e8f4d33d5c1dd55d309f74220faa21fc603c35267eca20b53"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/front_end/front_end/message_store.py",
+      "destination": "front_end/message_store.py",
+      "status": "identical-existing",
+      "sha256": "41f5229e55f4f048a0f2e2a12803fdd394c245fbf98bafb9ccf7116b93f9b7f5"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/front_end/front_end/static/index.html",
+      "destination": "front_end/static/index.html",
+      "status": "identical-existing",
+      "sha256": "8e26d1b6f24547724c38a20e4a278d6b22b338edc06bb4ee74f390f2771c0178"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/front_end/front_end/static/style.css",
+      "destination": "front_end/static/style.css",
+      "status": "identical-existing",
+      "sha256": "3319ef5a345c2a9946b117194dd0e2cda9e71c782fa1e099434b082bff613ca0"
+    },
+    {
+      "archive": "undertone.zip",
+      "source": "undertone/front_end/front_end/static/app.js",
+      "destination": "front_end/static/app.js",
+      "status": "identical-existing",
+      "sha256": "d7beb0b9576ab09ba6497550bcc0cf53213bb2fe56782edeed464f3e7e7740cb"
+    },
+    {
+      "archive": "발표자료+최종보고서.zip",
+      "source": "발표자료+최종보고서/undertone시연영상.mp4",
+      "destination": "docs/final/undertone시연영상.mp4",
+      "status": "copied",
+      "sha256": "09c52acbaa56c02a7b5934830ef121779178f5c62566245b12054d26fc9cb453"
+    },
+    {
+      "archive": "발표자료+최종보고서.zip",
+      "source": "발표자료+최종보고서/2026 NVIDIA 딥러닝 PBL 산학 프로젝트결과보고서_YYS.hwp",
+      "destination": "docs/final/2026 NVIDIA 딥러닝 PBL 산학 프로젝트결과보고서_YYS.hwp",
+      "status": "copied",
+      "sha256": "f9575f2e0cd75d7322f657ad13f9bb1a8ba170bd1ad91659487ad4f5025af7aa"
+    },
+    {
+      "archive": "발표자료+최종보고서.zip",
+      "source": "발표자료+최종보고서/[YYS] 발표 자료 제출.pptx",
+      "destination": "docs/final/[YYS] 발표 자료 제출.pptx",
+      "status": "copied",
+      "sha256": "6ce5449ad0fa33c0f17b73db97adc0b3ffd4de7b310f7548ff0a9c720c415175"
+    }
+  ],
+  "excluded": [
+    ".env",
+    "__MACOSX/",
+    ".DS_Store",
+    "__pycache__/",
+    "create_answer 2.py (credential-only duplicate)"
+  ]
+}

@@ -19,3 +19,9 @@ data/simple_rag_chroma/
 
 # Temporary files
 /tmp/
+
+# Local credentials and macOS archive metadata
+.env.*
+!.env.example
+__MACOSX/
+._*

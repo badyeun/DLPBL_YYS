@@ -1,0 +1,8 @@
+# Imports used by the integrated app and submission snapshot.
+# Original archives did not provide a reproducible version lock.
+python-dotenv
+pydantic>=2
+langchain
+langchain-core
+langchain-openai
+langchain-chroma

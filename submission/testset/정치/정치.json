@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "task": "answer_recommendation_ground_truth",
+  "category": "정치",
+  "source": {
+    "raw_id": "038757",
+    "topic": "정치",
+    "keyword": "몽골에서 한국 문화 유행 - 몽탄",
+    "last_utterance_id": "038757.16"
+  },
+  "payload": {
+    "draft": "그러게. 우리나라 파이팅! 우리도 애국심을 갖자구!",
+    "id": "0113",
+    "recent_messages": "0051: 기사 보고 알았는데, 몽골에 한국 문화가 유행하게 된 건 한국과의 인적 교류가 늘었기 때문이래.\n0113: 그래? 어떤 인적 교류를 말하는 거야?\n0051: 외교부에 따르면, 몽골 전체 인구 340만명 중 10%나 유학이나 일자리 때문에 한국을 다녀왔다고 한대.\n0113: 엄청나네. 그거 말고도 한국 드라마나 콘텐츠도 유행이야?\n0051: 맞아. 1990년 한-몽 양국 수교 이후 한국 드라마가 방영되면서 엄청난 인기를 끌게 되었대.\n0113: 그럼 갑작스런 유행은 아니고 점점 스며들게 된 거구나.\n0051: 말모. 우리나라가 지속적으로 다른 나라에 영향을 끼치면 참 좋겠어.\n0113: 그러게. 우리나라 파이팅! 우리도 애국심을 갖자구!",
+    "recommendations": {
+      "fact_based": [
+        {
+          "text": "몽골에서 한국 문화가 인기가 많다는 점을 언급해 보세요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "몽골에서 한국 문화가 유행한 배경으로 한국과의 인적 교류 증가가 언급됐어요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "몽골 인구 340만 명 중 약 10%가 유학이나 일자리 때문에 한국을 다녀왔다고 했어요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ],
+      "person_based": [
+        {
+          "text": "상대가 한국 문화 이야기에 긍정적으로 반응하니 자부심 있는 답변이 좋아요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "speakerA는 같은 날 한국 문화가 다른 나라에 지속적으로 영향을 끼치면 좋겠다고 말했어요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "speakerB는 그 말에 동의하며 우리나라를 응원하고 애국심을 갖자고 호응하고 있어요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ],
+      "context_based": [
+        {
+          "text": "한국을 응원하는 긍정적인 톤으로 마무리해 보세요.",
+          "rag": false,
+          "metadata": {}
+        },
+        {
+          "text": "지금은 같은 날 한국 문화가 몽골에 스며든 배경을 들은 뒤 자부심과 응원을 나누는 상황이에요.",
+          "rag": true,
+          "metadata": {}
+        },
+        {
+          "text": "마지막 발화는 우리나라가 계속 좋은 영향을 주면 좋겠다는 말에 맞춰 함께 응원하고 애국심을 표현하는 흐름이에요.",
+          "rag": true,
+          "metadata": {}
+        }
+      ]
+    }
+  },
+  "ground_truth": {
+    "fact_based": {
+      "label": "사실·사건 기반",
+      "items": [
+        {
+          "text": "몽골에서 한국 문화가 유행한 배경으로 한국과의 인적 교류 증가가 언급됐다.",
+          "evidence_source_indexes": [
+            9,
+            10
+          ],
+          "evidence": [
+            {
+              "source_index": 9,
+              "utterance_id": "038757.9",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 1,
+              "id": "0051",
+              "text": "기사 보고 알았는데, 몽골에 한국 문화가 유행하게 된 건 한국과의 인적 교류가 늘었기 때문이래."
+            },
+            {
+              "source_index": 10,
+              "utterance_id": "038757.10",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 2,
+              "id": "0113",
+              "text": "그래? 어떤 인적 교류를 말하는 거야?"
+            }
+          ]
+        },
+        {
+          "text": "몽골 전체 인구 340만 명 중 약 10%가 유학이나 일자리 때문에 한국을 다녀왔다고 한다.",
+          "evidence_source_indexes": [
+            10,
+            11
+          ],
+          "evidence": [
+            {
+              "source_index": 10,
+              "utterance_id": "038757.10",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 2,
+              "id": "0113",
+              "text": "그래? 어떤 인적 교류를 말하는 거야?"
+            },
+            {
+              "source_index": 11,
+              "utterance_id": "038757.11",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 3,
+              "id": "0051",
+              "text": "외교부에 따르면, 몽골 전체 인구 340만명 중 10%나 유학이나 일자리 때문에 한국을 다녀왔다고 한대."
+            }
+          ]
+        },
+        {
+          "text": "1990년 한몽 수교 이후 한국 드라마가 방영되면서 몽골에서 큰 인기를 끌었다.",
+          "evidence_source_indexes": [
+            12,
+            13,
+            14
+          ],
+          "evidence": [
+            {
+              "source_index": 12,
+              "utterance_id": "038757.12",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 4,
+              "id": "0113",
+              "text": "엄청나네. 그거 말고도 한국 드라마나 콘텐츠도 유행이야?"
+            },
+            {
+              "source_index": 13,
+              "utterance_id": "038757.13",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 5,
+              "id": "0051",
+              "text": "맞아. 1990년 한-몽 양국 수교 이후 한국 드라마가 방영되면서 엄청난 인기를 끌게 되었대."
+            },
+            {
+              "source_index": 14,
+              "utterance_id": "038757.14",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 6,
+              "id": "0113",
+              "text": "그럼 갑작스런 유행은 아니고 점점 스며들게 된 거구나."
+            }
+          ]
+        }
+      ]
+    },
+    "person_based": {
+      "label": "관계·인물 이해",
+      "items": [
+        {
+          "text": "speakerA는 한국 문화가 다른 나라에 지속적으로 영향을 끼치면 좋겠다고 긍정적으로 말한다.",
+          "evidence_source_indexes": [
+            15
+          ],
+          "evidence": [
+            {
+              "source_index": 15,
+              "utterance_id": "038757.15",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 7,
+              "id": "0051",
+              "text": "말모. 우리나라가 지속적으로 다른 나라에 영향을 끼치면 참 좋겠어."
+            }
+          ]
+        },
+        {
+          "text": "speakerB는 speakerA의 말에 동의하며 우리나라를 응원하고 애국심을 갖자고 호응한다.",
+          "evidence_source_indexes": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "source_index": 15,
+              "utterance_id": "038757.15",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 7,
+              "id": "0051",
+              "text": "말모. 우리나라가 지속적으로 다른 나라에 영향을 끼치면 참 좋겠어."
+            },
+            {
+              "source_index": 16,
+              "utterance_id": "038757.16",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 8,
+              "id": "0113",
+              "text": "그러게. 우리나라 파이팅! 우리도 애국심을 갖자구!"
+            }
+          ]
+        }
+      ]
+    },
+    "context_based": {
+      "label": "대화 상황 기억",
+      "items": [
+        {
+          "text": "마지막 발화는 07월 14일 같은 날 한국 문화가 몽골에 스며든 배경을 들은 뒤, 두 사람이 한국에 대한 자부심과 응원을 나누며 마무리하는 상황이다.",
+          "evidence_source_indexes": [
+            9,
+            10,
+            11,
+            13,
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "source_index": 9,
+              "utterance_id": "038757.9",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 1,
+              "id": "0051",
+              "text": "기사 보고 알았는데, 몽골에 한국 문화가 유행하게 된 건 한국과의 인적 교류가 늘었기 때문이래."
+            },
+            {
+              "source_index": 10,
+              "utterance_id": "038757.10",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 2,
+              "id": "0113",
+              "text": "그래? 어떤 인적 교류를 말하는 거야?"
+            },
+            {
+              "source_index": 11,
+              "utterance_id": "038757.11",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 3,
+              "id": "0051",
+              "text": "외교부에 따르면, 몽골 전체 인구 340만명 중 10%나 유학이나 일자리 때문에 한국을 다녀왔다고 한대."
+            },
+            {
+              "source_index": 13,
+              "utterance_id": "038757.13",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 5,
+              "id": "0051",
+              "text": "맞아. 1990년 한-몽 양국 수교 이후 한국 드라마가 방영되면서 엄청난 인기를 끌게 되었대."
+            },
+            {
+              "source_index": 15,
+              "utterance_id": "038757.15",
+              "speaker": "speakerA",
+              "conversation_date": "2026-07-14",
+              "index": 7,
+              "id": "0051",
+              "text": "말모. 우리나라가 지속적으로 다른 나라에 영향을 끼치면 참 좋겠어."
+            },
+            {
+              "source_index": 16,
+              "utterance_id": "038757.16",
+              "speaker": "speakerB",
+              "conversation_date": "2026-07-14",
+              "index": 8,
+              "id": "0113",
+              "text": "그러게. 우리나라 파이팅! 우리도 애국심을 갖자구!"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ground_truth_labels": {
+    "fact_based": "사실·사건 기반",
+    "person_based": "관계·인물 이해",
+    "context_based": "대화 상황 기억"
+  }
+}
