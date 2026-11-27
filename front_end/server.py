@@ -157,6 +157,11 @@ class WebHandler(BaseHTTPRequestHandler):
         backend_payload = {
             "draft": draft,
             "k": k,
+            "id": "user_a",
+            "recent_messages": [
+                {"message_id": message["id"], "text": message["content"].get("text", "")}
+                for message in STORE.list_messages(limit=50)["messages"]
+            ],
             "metadata": {
                 **STORE.today_metadata(),
                 **metadata,
@@ -186,7 +191,7 @@ class WebHandler(BaseHTTPRequestHandler):
         self._send_file(target, content_type)
 
 
-def post_json(url: str, payload: Dict[str, Any], timeout: float = 3.0) -> Dict[str, Any]:
+def post_json(url: str, payload: Dict[str, Any], timeout: float = 120.0) -> Dict[str, Any]:
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     request = Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
     try:

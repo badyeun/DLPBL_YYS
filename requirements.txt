@@ -1,8 +1,8 @@
-# Imports used by the integrated app and submission snapshot.
-# Original archives did not provide a reproducible version lock.
+# Runtime dependencies (Python 3.12+)
 python-dotenv
 pydantic>=2
 langchain
 langchain-core
 langchain-openai
+langchain-upstage
 langchain-chroma

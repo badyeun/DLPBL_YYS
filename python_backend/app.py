@@ -1,4 +1,4 @@
-"""HTTP API server for the dummy Python backend.
+"""HTTP API server for the Python backend.
 
 Run:
     python python_backend/app.py --host 127.0.0.1 --port 8001
@@ -80,7 +80,7 @@ class PythonBackendHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the UnderTone dummy Python backend.")
+    parser = argparse.ArgumentParser(description="Run the UnderTone Python backend.")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", default=8001, type=int)
     args = parser.parse_args()

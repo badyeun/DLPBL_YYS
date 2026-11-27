@@ -1,70 +1,55 @@
-"""Dummy UnderTone agent system.
-
-The public HTTP API remains stable for the web server, but the internals now
-show the intended team split:
-
-1. filesys_manager.get_context      -> memory/filesystem manager agent
-2. create_answer.get_answer         -> answer creation agent
-3. answer_verifier.verify_answer    -> answer verification agent
-
-All modules are dummy-only.  They define JSON-like dictionary contracts so each
-team member can later replace one module independently.
-"""
-
+"""Coordinate memory retrieval, grounded generation, and answer ranking."""
 from __future__ import annotations
 
 import argparse
+import asyncio
 import sys
 from typing import Any, Dict
 
+from answer_generator import get_answer
 from answer_verifier import verify_answer
-from create_answer import get_answer
 from memory_rag import get_context, update_memories
+from memory_rag.settings import RAG_DEFAULT_K, RAG_MAX_K
 
 
 class UnderTone:
-    """Coordinator for the minimal dummy backend."""
+    """Expose the agent pipeline through the local HTTP API."""
 
-    def __init__(self, agent_id: str = "undertone-dummy") -> None:
+    def __init__(self, agent_id: str = "undertone") -> None:
         self.agent_id = agent_id
 
     def update_rag_filesystem(self, payload: Dict[str, Any]) -> Dict[str, Any]:
-        """UseCase1: extract and store memories from completed messages."""
-
         return update_memories(payload)
 
-    def recommend_from_draft(self, payload: Dict[str, Any]) -> Dict[str, Any]:  ##
-        """UseCase2: run dummy agent pipeline and return web-compatible JSON.
+    def recommend_from_draft(self, payload: Dict[str, Any]) -> Dict[str, Any]:
+        request = dict(payload)
+        metadata = dict(request.get("metadata") or {})
+        try:
+            k = max(1, min(int(request.get("k", RAG_DEFAULT_K)), RAG_MAX_K))
+        except (TypeError, ValueError):
+            k = RAG_DEFAULT_K
+        request.update(
+            k=k,
+            id=str(request.get("id") or metadata.get("id") or "user_a"),
+            metadata=metadata,
+            recent_messages=request.get("recent_messages") or [],
+        )
+        context = get_context(request)
+
+        async def generate_and_verify():
+            answers = await get_answer(request, context)
+            return await verify_answer(answers, t=k)
+
+        verified = asyncio.run(generate_and_verify())
+        return {
+            "ok": True,
+            "agent_id": self.agent_id,
+            "k": k,
+            "recommendations": verified["recommendations"],
+            "metadata": metadata,
+        }
 
 
-        # 해아할일
-        -> 각자 json형식 지금 원하는대로 정의해서,
-        ---
-        승민 :
-            - input : payload
-            - output : context
-
-        # 지금 구현에서 k개를 한번에 요청하는지? vs 한번에 일단 1개씩 요청하는가
-        예은 :
-            - input : context
-            - output : answers
-
-        # k개 답변
-        유성 :
-            - input : answers
-            - output : verified_answer
-
-
-        """
-
-        # Agent data-flow contract from agent.md / architecture doc.
-        context = get_context(payload)
-        answers = get_answer(payload,context)
-        print(answers)                                  # 이거 뜨기만하면된다.
-        verified_answer = verify_answer(answers)        # 이시카없음.
-
-        # Keep the existing frontend API response shape stable.
-        return "히히성공!"
 if __name__ == "__main__":
     if "--memory-test" in sys.argv:
         from memory_rag.demo import print_memory_demo

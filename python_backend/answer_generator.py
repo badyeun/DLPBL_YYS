@@ -591,7 +591,7 @@ def create_openai_answer_generator(
 ) -> AnswerGenerator:
     """OpenAI 모델을 사용하는 기본 AnswerGenerator를 만든다."""
 
-    env_path = Path(__file__).resolve().with_name(".env")
+    env_path = Path(__file__).resolve().parents[1] / ".env"
     load_dotenv(env_path)
     resolved_api_key = api_key or os.getenv("OPENAI_API_KEY")
     if not resolved_api_key:

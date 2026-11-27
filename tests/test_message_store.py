@@ -13,7 +13,6 @@ sys.path.insert(0, str(ROOT / "front_end"))
 sys.path.insert(0, str(ROOT / "python_backend"))
 
 from message_store import MessageStore, PageCursor  # noqa: E402
-from undertone import UnderTone  # noqa: E402
 
 
 class MessageStoreTest(unittest.TestCase):
@@ -81,61 +80,6 @@ class MessageStoreTest(unittest.TestCase):
             self.assertTrue(image["url"].startswith("/media/"))
 
 
-class UnderToneTest(unittest.TestCase):
-    def test_dummy_recommendations_return_k_items_per_category(self) -> None:
-        agent = UnderTone()
-        result = agent.recommend_from_draft({"draft": "생일 때", "k": 2, "metadata": {"session_id": "s"}})
-        self.assertTrue(result["ok"])
-        self.assertEqual(result["k"], 2)
-        self.assertEqual(len(result["recommendations"]["fact_based"]), 2)
-        self.assertEqual(len(result["recommendations"]["person_based"]), 2)
-        self.assertEqual(len(result["recommendations"]["context_based"]), 2)
-
-    def test_dummy_memory_update_acknowledges_rag_update(self) -> None:
-        agent = UnderTone()
-        result = agent.update_rag_filesystem({"metadata": {"conversation_date": "2026-07-13"}, "message": {"id": "m", "index": 1}})
-        self.assertTrue(result["ok"])
-        self.assertEqual(result["message"], "RAG파일시스템업데이트완료")
-
-
-class AgentModuleContractTest(unittest.TestCase):
-    def test_dummy_agent_pipeline_exposes_module_contracts(self) -> None:
-        from memory_rag.filesys_manager import get_context
-        from create_answer import get_answer
-        from answer_verifier import verify_answer
-
-        payload = {
-            "draft": "민지야 생일때 뭐하고싶다 햇었지?",
-            "k": 4,
-            "metadata": {"session_id": "s", "conversation_date": "2026-07-13"},
-        }
-        context = get_context(payload)
-        answers = get_answer(payload, context)
-        verified = verify_answer(answers)
-
-        self.assertIn("retrieved_memories", context)
-        self.assertTrue(answers["ok"])
-        self.assertEqual(len(answers["candidates"]), 2)
-        self.assertTrue(verified["ok"])
-        self.assertIn("fact_based", verified["recommendations"])
-        self.assertIn("person_based", verified["recommendations"])
-        self.assertIn("context_based", verified["recommendations"])
-
-    def test_undertone_recommendation_keeps_web_shape_with_agent_trace(self) -> None:
-        agent = UnderTone()
-        result = agent.recommend_from_draft({
-            "draft": "민지야 생일때 뭐하고싶다 햇었지?",
-            "k": 4,
-            "metadata": {"session_id": "s", "conversation_date": "2026-07-13"},
-        })
-
-        self.assertTrue(result["ok"])
-        self.assertEqual(result["k"], 4)
-        self.assertEqual(len(result["recommendations"]["fact_based"]), 4)
-        self.assertEqual(len(result["recommendations"]["person_based"]), 4)
-        self.assertEqual(len(result["recommendations"]["context_based"]), 4)
-        self.assertIn("agent_trace", result)
-        self.assertEqual(result["agent_trace"]["create_answer"]["candidate_count"], 2)
 
 
 if __name__ == "__main__":

@@ -10,15 +10,13 @@ data/ 안의 대화 JSONL 폴더를 입력으로, 저장→검색(기억관리)�
     # 2) 저장 후에는 --store 없이 draft만 바꿔가며 빠르게 검색+답변 반복
     python run_pipeline.py --topic data/demo_football_plan --draft "생일 언제였지?"
 
-    # 답변생성기 모드
-    #   template(기본, 오프라인) : 고정 문구
-    #   openai                   : 실제 LLM 문장
-    #   ANSWER_GENERATOR_MODE=openai python run_pipeline.py ...
+    # 답변 생성과 근거 검증에는 OPENAI_API_KEY가 필요합니다.
 """
 
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import sys
 from collections import Counter
@@ -29,7 +27,7 @@ sys.path.insert(0, str(ROOT / "python_backend"))
 
 from memory_rag.filesys_manager import FileSysManager  # noqa: E402
 from memory_rag.jsonl_adapter import load_topic_payload  # noqa: E402
-from create_answer import get_answer  # noqa: E402
+from answer_generator import get_answer  # noqa: E402
 
 
 def _dump(title: str, value: object) -> None:
@@ -70,7 +68,7 @@ def main() -> None:
     print(f"\n[카테고리별 검색 개수] {dict(counts)}")
 
     # 3) 답변생성 — memory_context를 받아 추천 생성
-    answers = get_answer(search, memory_context)
+    answers = asyncio.run(get_answer(search, memory_context))
     _dump("3. 답변생성 최종 출력 (recommendations)", answers["recommendations"])
 
 
